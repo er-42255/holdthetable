@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Table: a turn for the person who signs</title>
+<meta name="description" content="A screen for the middle of the dinner table that holds the conversation while someone signs.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%275%27 fill=%27%23d9480f%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header><h1>Hold the Table</h1></header>
+<section id="nokey" hidden>
+  <h2 tabindex="-1">This is a hackathon entry, not a public service</h2>
+  <p>Hold the Table was built for the IRIS 5 Hackathon. This page carries no Sign-Speak key of its own, so it cannot caption, read or speak anything yet.</p>
+  <ul>
+    <li><strong>Judges:</strong> please open the prototype link in the submission form. It carries a key for judging.</li>
+    <li><strong>Developers:</strong> paste your own publishable Sign-Speak key here. The README shows how to run Hold the Table yourself.</li>
+  </ul>
+  <form id="keyform">
+    <label for="key">Publishable Sign-Speak key</label>
+    <input id="key" type="password" autocomplete="off" required placeholder="s8k_pk_..." aria-describedby="keyhelp keyerror">
+    <div class="row"><button class="main">Use this key</button></div>
+  </form>
+  <p id="keyerror" class="bad" role="alert"></p>
+  <p id="keyhelp" class="small">The key stays in this tab and is only sent to Sign-Speak. Secret keys (s8k_sk_) are refused, because they do not belong in a browser.</p>
+</section>
+<section id="consent" hidden>
+  <h2 tabindex="-1">Before you start</h2>
+  <div class="split">
+    <figure class="asl">
+      <video controls playsinline muted preload="none" poster="signs/consent.jpg" aria-label="This screen in ASL"><source src="signs/consent.mp4" type="video/mp4"></video>
+      <figcaption>This screen in ASL, signed by a Sign-Speak avatar. The written text is the full version.</figcaption>
+    </figure>
+    <div>
+      <p>Hold the Table uses Sign-Speak to caption talk, read signing and speak the signer's words.</p>
+      <ul>
+        <li>During dinner, the voices around this phone are sent to Sign-Speak, with the name you type in.</li>
+        <li>When someone presses My turn, the video of them signing is sent too. The app asks Sign-Speak to delete that video after it is read.</li>
+        <li>Sign-Speak's terms let it use what it receives to run and improve its services, including to train its AI.</li>
+        <li>Everyone who is heard or filmed must be 13 or older. If you are under 18, a parent or guardian must agree for you.</li>
+        <li>This is for family talk. It is not for medical, legal, financial or emergency matters.</li>
+      </ul>
+    </div>
+  </div>
+  <form id="consentform">
+    <label class="tick" for="consentagree"><input id="consentagree" type="checkbox" required> <span>I have read this. I agree to the Sign-Speak <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">End User License Agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and to sending this sound and video.</span></label>
+    <div class="row"><button class="main">Agree and continue</button></div>
+  </form>
+  <p class="small">Nothing is sent before you agree.</p>
+</section>
+<section id="setup" hidden>
+  <h2 class="lead" tabindex="-1">Captions help you follow dinner. This helps you break in.</h2>
+  <figure class="asl" id="howto">
+    <video controls playsinline muted preload="none" poster="signs/how.jpg" aria-label="How it works, in ASL"><source src="signs/how.mp4" type="video/mp4"></video>
+    <figcaption>How it works, in ASL (Sign-Speak avatar)</figcaption>
+  </figure>
+  <form id="start">
+    <label for="name">Who signs at this table?</label><input id="name" required maxlength="24" placeholder="Maya">
+    <label class="tick"><input id="agree" type="checkbox" required> <span>Everyone here is 13 or older, has read the first screen, and agrees to be heard by this phone</span></label>
+    <div class="row"><button class="main">Put it on the table</button><button type="button" id="sample">Try a sample dinner</button></div>
+  </form>
+  <p class="small">Sound and video go to Sign-Speak to be turned into words. This page keeps the words only until you close it.</p>
+</section>
+<section id="table" hidden data-state="listen">
+  <div id="ring">
+    <p id="banner" role="status" aria-live="assertive"></p>
+    <video id="cam" muted playsinline hidden aria-label="Your camera"></video>
+    <video id="clip" muted playsinline autoplay hidden aria-label="Sample signer (avatar)"></video>
+    <ol id="lines"></ol>
+    <p id="mine" hidden></p>
+    <form id="fixform" hidden><label for="fixed">Fix the words</label><textarea id="fixed" rows="3" required maxlength="400"></textarea><div class="row center"><button class="main">Use these words</button></div></form>
+    <div id="timer" hidden><span></span></div>
+  </div>
+  <div class="row center">
+    <button id="turn" class="main huge">My turn</button>
+    <button id="done" class="main huge" hidden>Done signing</button>
+    <button id="sayit" class="main huge" hidden>Say it</button>
+    <button id="fix" hidden>Fix the words</button>
+    <button id="retry" hidden>Sign again</button>
+    <button id="cancel" hidden>Never mind</button>
+    <button id="miss">What did I miss?</button>
+  </div>
+  <p id="balance"></p>
+  <button id="leave" class="quiet">End dinner</button>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<p><button type="button" id="withdraw" class="quiet small" hidden>Withdraw my consent</button></p>
+</main>
+<dialog id="missed" aria-labelledby="missedtitle"><h2 id="missedtitle">While you were looking away</h2><video id="recap" muted playsinline autoplay loop controls hidden></video><ul id="recaplines"></ul><button id="closemiss" class="main">Close</button></dialog>
+</body>
+</html>
