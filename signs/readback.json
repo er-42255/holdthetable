@@ -1,0 +1,35 @@
+{
+ "about": "Text that was signed by a Sign-Speak avatar, and what two IRIS 5 models read back from each clip. The readings are not perfect; the written text on the page is the full version.",
+ "consent": {
+  "signed": "Before you start, please read this. This app listens to people talking at dinner. It sends their voices to a company named Sign-Speak. When it is your turn, it sends the video of you signing too. After that, this app asks the company to delete your video. The company can use what it gets to improve its services and to train its AI. You must be 13 or older. If you agree, tick the box and press the button.",
+  "seconds": 26.9,
+  "readBack": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Before you start, please read this: this app listens to people talking at dinner and sends their voices to the company. It can be frustrating when it sends a video of you signing, too. After that, the app asks the company to delete your video. The company can use what it gets to improve its services and train its AI. You must be 13 or older if you agree to the terms and give up your benefits.",
+    "confidence": 0.938768680074555
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Before you start, please read about this app: it listens to people talking at dinner and sends their voices to the company. This can be frustrating when it sends a video of you signing too. After that, this app asks the company to delete your video. The company can use what they get to improve their services and train their AI. You must be 13 or older if you agree to the terms and accept the benefits.",
+    "confidence": 0.944443169893134
+   }
+  ]
+ },
+ "how": {
+  "signed": "Put your phone on the dinner table. If you want to tell your family something, press the big orange button and sign to the camera. Then check the English words. If they are correct, press the button again, and the phone will speak for you.",
+  "seconds": 14.4,
+  "readBack": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Put your phone on the dining table. If you want to tell your family something, press the big button and sign to the camera. Then check the English words. If it's right, press the button again and the phone will speak for you.",
+    "confidence": 0.9381185190974864
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Put your phone on the dining table. If you want to tell your family something, press the big button and sign to the camera. Then check the English words. If it's right, send it again and the phone will...",
+    "confidence": 0.9876673675162072
+   }
+  ]
+ }
+}
